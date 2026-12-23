@@ -1177,6 +1177,7 @@ async function getBody(e){
   }catch(err){return(e.preview||'')+'\n\n('+(err?.code==='server_not_connected'||err?.code==='needs_reauth'?'Connect Microsoft 365 to read the full email.':'Couldn\'t load the full email. Use Open in Outlook.')+')'}
 }
 async function openMail(id){
+// ==== change == to out in gitub
   curMail=id;renderMailList();const e=emails.find(x=>x.id===id);if(!e)return;
   const ts=tasks.filter(t=>t.source?.eid===id);
   $('mailView').innerHTML=`<h2>${esc(e.subject||'(no subject)')}</h2><div class="mh"><b>${esc(e.from)}</b> &lt;${esc(e.fromAddr)}&gt;<br>To: ${esc((e.to||[]).join(', '))}<br>${esc(new Date(e.at).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))}${e.clientId?' · '+esc(cName(e.clientId)):''}${/^https:\/\//.test(e.link||'')?` · <a href="${esc(e.link)}" target="_blank" rel="noopener" style="color:inherit">Open in Outlook</a>`:''} · ${copyBtn(e.subject)}<div class="vis"><span>👁 Visible to: <b>${esc(visLabel(e))}</b></span>${emailScope(e)!=='common'?`<button type="button" class="cpy" id="shareBtn">Share with team members</button>`:''}</div><div id="sharePanel" hidden></div></div>${ts.length?`<div class="mtasks"><b>Tasks from this email</b><ul class="tl">${ts.map(t=>taskLi(t,true)).join('')}</ul></div>`:''}<div class="mbody" id="mbody">${esc(bodyCache[id]||e.preview)}${bodyCache[id]?'':'\n\n<span class="mut">Loading the full email…</span>'}</div>`;
