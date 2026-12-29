@@ -570,10 +570,6 @@ const excelStore = {
       lastModified: st?.mtimeMs || 0,
       counts
     };
-  },
-
-  async flush() {
-    await writeQueue;
   }
 };
 

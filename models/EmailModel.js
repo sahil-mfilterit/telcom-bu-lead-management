@@ -133,14 +133,6 @@ const EmailModel = {
     excelStore.setSheet('Emails', all);
   },
 
-  setFollowup(id, taskId) {
-    const all = this.listAll(true);
-    const idx = all.findIndex((e) => e.id === String(id));
-    if (idx === -1) return;
-    all[idx].followup = taskId || '';
-    excelStore.setSheet('Emails', all);
-  },
-
   isSeen(key) {
     if (seenIds.has(String(key))) return true;
     return this.listAll(false).some((e) => e.id === String(key));

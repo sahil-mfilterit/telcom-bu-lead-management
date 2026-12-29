@@ -11,7 +11,6 @@ const M365Model = require('../models/M365Model');
 const m365Service = require('../services/m365Service');
 const excelStore = require('../config/excelStore');
 const constants = require('../config/constants');
-const { seedWorkspace } = require('../scripts/seed');
 
 function buildBootstrapPayload(user) {
   const team = UserModel.listTeam();
@@ -113,18 +112,6 @@ const dashboardController = {
   },
 
   getBootstrap(req, res) {
-    return res.json({ ok: true, data: buildBootstrapPayload(req.user) });
-  },
-
-  resetDemoData(req, res) {
-    const mode = req.body?.mode || 'clear';
-    if (mode === 'seed') {
-      const result = seedWorkspace(true);
-      return res.json({ ok: true, result, data: buildBootstrapPayload(req.user) });
-    }
-    EmailModel.clearSynced();
-    MeetingModel.clearAll();
-    UserModel.updateAuthConfig({ lastSyncAt: 0, syncVersion: 0 });
     return res.json({ ok: true, data: buildBootstrapPayload(req.user) });
   }
 };

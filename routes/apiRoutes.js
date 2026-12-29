@@ -24,7 +24,6 @@ router.use(requireAuth);
 
 // Full workspace state bootstrap
 router.get('/bootstrap', dashboardController.getBootstrap);
-router.post('/workspace/reset', requireAdmin, dashboardController.resetDemoData);
 
 // Microsoft Excel (.xlsx) Workbook — Single Source of Truth (Download, Upload, Reload, OneDrive Sync)
 router.get('/excel/status', excelController.status);
