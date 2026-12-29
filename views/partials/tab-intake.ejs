@@ -1,0 +1,31 @@
+<section class="view" id="v-intake" hidden>
+  <div class="card" style="border-left:5px solid var(--act);margin-bottom:16px">
+    <div class="ch">
+      <h2>Sync from Outlook &amp; Upload .eml</h2>
+      <button type="button" class="ghost" id="intakeLinkM365Btn">Link Microsoft 365</button>
+      <button type="button" id="syncBtn">Sync now</button>
+    </div>
+    <span class="mut" id="syncInfo">Pulls new client emails (by pod or domain) and your calendar's meetings, then extracts Operations, Commercial, or Technical tasks.</span>
+    <div id="syncLog" class="mut" style="margin-top:6px;min-height:1.2em"></div>
+  </div>
+
+  <div class="intake">
+    <div class="card">
+      <h2 style="font-size:19px">Paste an email</h2>
+      <label class="l" for="mail">Email text, with the From, To and Subject lines</label>
+      <textarea id="mail" placeholder="From: client@telcoone.com&#10;To: telcoone.pod@mfilterit.com&#10;Subject: December IVT report&#10;&#10;Hi team, please share…"></textarea>
+      <div class="row">
+        <button type="button" id="extract">Extract tasks</button>
+        <button type="button" class="ghost" id="manual">Add one by hand</button>
+        <span id="exMsg" class="mut"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:19px">Tasks found</h2>
+      <div id="preview" style="margin-top:8px">
+        <span class="mut">Extracted tasks appear here for review before saving to the Excel workbook.</span>
+      </div>
+    </div>
+  </div>
+</section>

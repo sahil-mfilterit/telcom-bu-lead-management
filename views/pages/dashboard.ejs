@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('tbu_theme') === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="app">
+    <%- include('../partials/sidebar', { user, canSeeAop, isAdmin }) %>
+
+    <div class="workspace">
+      <%- include('../partials/topbar', { user, isAdmin }) %>
+
+      <main id="mainContent">
+        <%- include('../partials/tab-eod') %>
+        <% if (canSeeAop) { %>
+          <%- include('../partials/tab-aop') %>
+        <% } %>
+        <%- include('../partials/tab-bd') %>
+        <%- include('../partials/tab-tech') %>
+        <%- include('../partials/tab-me') %>
+        <%- include('../partials/tab-mail') %>
+        <%- include('../partials/tab-clients') %>
+        <%- include('../partials/tab-tasks') %>
+        <%- include('../partials/tab-meet') %>
+        <%- include('../partials/tab-intake') %>
+        <%- include('../partials/tab-setup', { isAdmin }) %>
+      </main>
+    </div>
+  </div>
+
+  <%- include('../partials/modals') %>
+
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+  <script>
+    window.__INITIAL_STATE__ = <%- initialStateJson %>;
+  </script>
+  <script src="/js/api.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/modals.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!-- Close Task Dialog -->
+<div id="closeDlg" class="ext-dlg" hidden role="dialog" aria-modal="true" aria-labelledby="closeTitle">
+  <div class="ext-box" style="border-top-color:var(--grn);max-width:520px">
+    <h2 id="closeTitle" style="font-size:19px;margin-bottom:4px">Close this task</h2>
+    <div class="mut" id="closeTask"></div>
+    <label class="l" for="closeNote">How was it closed? (required)</label>
+    <textarea id="closeNote" style="min-height:110px" placeholder="e.g. Shared the December IVT breakdown with client; confirmed on email."></textarea>
+    <div class="err" id="closeErr"></div>
+    <div class="row" style="justify-content:flex-end">
+      <button type="button" class="ghost" id="closeCancel">Cancel</button>
+      <button type="button" id="closeOk" style="background:var(--grn)">Mark as done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Add / Assign Task Modal -->
+<div id="quickTaskDlg" class="ext-dlg" hidden role="dialog" aria-modal="true">
+  <div class="ext-box" style="border-top-color:var(--act)" id="quickTaskContent"></div>
+</div>
+
+<!-- Progress & Status Update Modal -->
+<div id="progUpdateDlg" class="ext-dlg" hidden role="dialog" aria-modal="true">
+  <div class="ext-box" style="border-top-color:var(--teal)" id="progUpdateContent"></div>
+</div>
+
+<!-- Teams Meeting Scheduler Modal -->
+<div id="teamsMeetDlg" class="ext-dlg" hidden role="dialog" aria-modal="true">
+  <div class="ext-box" style="border-top-color:#464eb8" id="teamsMeetContent"></div>
+</div>
+
+<!-- Microsoft 365 Connection Modal -->
+<div id="m365Dlg" class="ext-dlg" hidden role="dialog" aria-modal="true">
+  <div class="ext-box" style="border-top-color:var(--act)" id="m365DlgContent"></div>
+</div>
+
+<!-- Google Sheets / CSV Import Modal -->
+<div id="sheetLinkDlg" class="ext-dlg" hidden role="dialog" aria-modal="true">
+  <div class="ext-box" style="border-top-color:var(--grn)" id="sheetLinkContent"></div>
+</div>
+
+<!-- Admin Telecom BU Access Control Modal -->
+<div id="aopAccessDlg" class="ext-dlg" hidden role="dialog" aria-modal="true">
+  <div class="ext-box" style="border-top-color:var(--act);max-width:740px" id="aopAccessContent"></div>
+</div>
+
+<!-- Microsoft Excel (.xlsx) Workbook Manager Modal -->
+<div id="excelDlg" class="ext-dlg" hidden role="dialog" aria-modal="true">
+  <div class="ext-box" style="border-top-color:var(--grn);max-width:680px" id="excelDlgContent"></div>
+</div>
+
+<!-- Hover preview popover for source emails in All Tasks -->
+<div id="mailPop" class="mpop" hidden></div>

@@ -1,0 +1,58 @@
+<section class="view" id="v-bd" hidden>
+  <div class="card toolbar-card">
+    <div class="toolbar-group">
+      <div class="mseg" style="margin:0" id="bdModeSeg">
+        <button type="button" data-bd-mode="kanban" aria-pressed="true">Kanban Board</button>
+        <button type="button" data-bd-mode="table" aria-pressed="false">Prospect Table</button>
+      </div>
+      <label class="chip sm-chip">
+        <span>Segment</span>
+        <select id="bdSegSel">
+          <option value="">All</option>
+          <option value="Telco">Telco</option>
+          <option value="CP">CP</option>
+          <option value="Aggregator">Aggregator</option>
+        </select>
+      </label>
+      <label class="chip sm-chip">
+        <span>Billing</span>
+        <select id="bdBillSel">
+          <option value="">All</option>
+          <option value="Monthly paid">Monthly paid</option>
+          <option value="Yearly paid">Yearly paid</option>
+        </select>
+      </label>
+      <input id="bdSearchInp" type="search" placeholder="Search prospects…" style="width:190px;min-height:40px">
+      <button type="button" class="ghost" id="bdClearStage" hidden style="min-height:38px"></button>
+    </div>
+    <div class="toolbar-group">
+      <button type="button" class="ghost" id="bdSheetBtn" style="min-height:40px">Link Sheet / CSV</button>
+      <button type="button" id="bdAddBtn" class="btn-accent" style="min-height:40px">+ Add Prospect</button>
+    </div>
+  </div>
+
+  <div class="card" id="bdAddDrawer" hidden style="margin-bottom:16px;border-top:4px solid var(--act)">
+    <h3 style="margin-bottom:10px">Add New BD Prospect</h3>
+    <div class="grid-form">
+      <input id="nbName" placeholder="Prospect (e.g. Telco 6)">
+      <select id="nbSeg"><option>Telco</option><option>CP</option><option>Aggregator</option></select>
+      <select id="nbStage">
+        <option>Connected</option>
+        <option>Under discussion</option>
+        <option>Commercial stage</option>
+        <option>Integration</option>
+        <option>Live</option>
+      </select>
+      <select id="nbBill"><option>Monthly paid</option><option>Yearly paid</option></select>
+      <input id="nbPot" type="number" placeholder="Potential ACV ($K)">
+      <input id="nbLive" placeholder="Target Go-Live (e.g. Mar 2027)">
+      <input id="nbNext" placeholder="Next action item" style="grid-column:span 2">
+    </div>
+    <div class="row">
+      <button type="button" id="nbSave">Save Prospect</button>
+      <button type="button" class="ghost" id="nbCancel">Cancel</button>
+    </div>
+  </div>
+
+  <div id="bdBody"></div>
+</section>

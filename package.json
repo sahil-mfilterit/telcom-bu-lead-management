@@ -1,0 +1,25 @@
+{
+  "name": "telcom-bu-lead-management",
+  "version": "2.1.0",
+  "description": "mFilterIt Telecom BU — Lead, Client Ops, AOP/Revenue, BD Pipeline & Technical Tasks Tracker (Node.js + Express + EJS MVC, Microsoft Excel .xlsx backed)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node --use-system-ca server.js",
+    "dev": "node --use-system-ca --watch server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.0",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}

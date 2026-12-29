@@ -1,0 +1,39 @@
+<section class="view" id="v-tech" hidden>
+  <div class="card toolbar-card">
+    <div class="toolbar-group">
+      <label class="chip sm-chip">
+        <span>Tech Stage</span>
+        <select id="tcStageSel">
+          <option value="">All stages</option>
+          <option value="Scoping">Scoping</option>
+          <option value="SDK / Pixel Setup">SDK / Pixel Setup</option>
+          <option value="API & S2S Integration">API &amp; S2S Integration</option>
+          <option value="QA & Traffic Validation">QA &amp; Traffic Validation</option>
+          <option value="Blocked">Blocked</option>
+          <option value="Live in Prod">Live in Prod</option>
+        </select>
+      </label>
+      <label class="chip sm-chip">
+        <span>Status</span>
+        <select id="tcStatSel">
+          <option value="active">Active (Not Done)</option>
+          <option value="">All statuses</option>
+          <option value="Open">Open</option>
+          <option value="In progress">In progress</option>
+          <option value="Waiting on client">Waiting on client</option>
+          <option value="Done">Done</option>
+        </select>
+      </label>
+      <label class="chip sm-chip">
+        <span>Engineer</span>
+        <select id="tcOwnSel"></select>
+      </label>
+      <input id="tcSearchInp" type="search" placeholder="Search technical tasks…" style="width:205px;min-height:40px">
+    </div>
+    <div class="toolbar-group">
+      <button type="button" id="tcNewBtn" style="min-height:40px;background:var(--teal)">+ New Technical Task</button>
+    </div>
+  </div>
+
+  <div id="techBody"></div>
+</section>

@@ -1,0 +1,69 @@
+<section class="view" id="v-setup" hidden>
+  <div class="setup">
+    <div class="card">
+      <h2 style="font-size:19px">Clients</h2>
+
+      <div class="info-box">
+        <div class="row" style="margin:0">
+          <button type="button" id="discBtn">Find clients &amp; pods from my email</button>
+          <span id="discMsg" class="mut"></span>
+        </div>
+        <p class="mut" style="margin:8px 0 0">Scans your last 30 days of Outlook mail (when Microsoft 365 is linked) and suggests outside client domains &amp; pods not yet tracked.</p>
+        <div id="disc"></div>
+      </div>
+
+      <form id="clientForm" class="f2">
+        <input id="cName" placeholder="Client name" required>
+        <input id="cDomains" placeholder="Client email domains (comma-separated)">
+        <input id="cPods" placeholder="Email pod(s), e.g. telcoone.pod@mfilterit.com" style="grid-column:1/-1">
+        <select id="cOwner" aria-label="Operations owner"></select>
+        <select id="cSales" aria-label="Sales owner"></select>
+        <button type="submit" id="cSubmit">Add client</button>
+        <button type="button" class="ghost" id="cCancel" hidden>Cancel edit</button>
+      </form>
+
+      <p class="mut">Emails match a client by pod (From, To or Cc) first, then by domain. Operations tasks route to the ops owner and Commercial tasks to the sales owner.</p>
+
+      <details>
+        <summary>Add many clients at once</summary>
+        <p class="mut">One client per line, columns separated by tabs (paste from Excel) or |:<br>Client | domains | pod | ops owner email | sales owner email</p>
+        <textarea id="bulk" style="min-height:130px" placeholder="Telco One | telcoone.com | telcoone.pod@mfilterit.com | ananya.verma@mfilterit.com | rohan.mehta@mfilterit.com"></textarea>
+        <div class="row">
+          <button type="button" id="bulkBtn">Import clients</button>
+          <span id="bulkMsg" class="mut"></span>
+        </div>
+      </details>
+
+      <div id="clientList"></div>
+    </div>
+
+    <div class="card">
+      <div class="ch" style="margin-bottom:10px">
+        <h2 style="font-size:19px">Telecom BU Team</h2>
+        <% if (isAdmin) { %>
+          <button type="button" class="ghost" id="setupAdminAccessBtn" style="min-height:36px;font-size:13px;border-color:var(--pur);color:var(--pur)">🔒 Access &amp; Passcode</button>
+        <% } %>
+      </div>
+
+      <% if (isAdmin) { %>
+        <form id="memberForm" class="f2">
+          <input id="mName" placeholder="Full name" required>
+          <input id="mEmail" type="email" placeholder="name@mfilterit.com" required>
+          <input id="mRole" placeholder="Designation">
+          <select id="mDept" aria-label="Team">
+            <option value="Operations">Operations</option>
+            <option value="Sales">Sales</option>
+            <option value="Engineering">Engineering</option>
+          </select>
+          <button type="submit">Add person</button>
+        </form>
+      <% } else { %>
+        <div class="empty" style="padding:12px 14px;margin-bottom:12px;font-size:13px">
+          Telecom BU membership &amp; role permissions are managed by Telecom BU Admins (Saurabh Jasuja &amp; Nilay Kumar).
+        </div>
+      <% } %>
+
+      <div id="memberList"></div>
+    </div>
+  </div>
+</section>

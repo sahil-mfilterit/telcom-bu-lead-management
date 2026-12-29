@@ -1,0 +1,23 @@
+<section class="view" id="v-mail" hidden>
+  <div class="mailw">
+    <div class="card">
+      <div class="mseg" id="mailSeg">
+        <button type="button" aria-pressed="true" data-m="">All</button>
+        <button type="button" aria-pressed="false" data-m="client">Client</button>
+        <button type="button" aria-pressed="false" data-m="direct">To / from me</button>
+        <button type="button" aria-pressed="false" data-m="sent">Sent by me</button>
+        <button type="button" aria-pressed="false" data-m="await">Awaiting reply</button>
+        <button type="button" aria-pressed="false" data-m="tasks">With tasks</button>
+        <button type="button" aria-pressed="false" data-m="noise">Newsletters</button>
+      </div>
+      <div class="mtools">
+        <input id="mailSearch" type="search" placeholder="Search emails" aria-label="Search emails">
+      </div>
+      <div id="mailList"></div>
+    </div>
+
+    <div class="card" id="mailView">
+      <div class="empty">Pick an email to read it here. Emails are stored in the Microsoft Excel workbook and fetched live from Outlook when linked.</div>
+    </div>
+  </div>
+</section>

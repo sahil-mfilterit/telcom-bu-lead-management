@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('tbu_theme') === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="login-page">
+  <button type="button" id="loginThemeToggle" class="ghost btn-theme login-theme-btn" aria-label="Toggle light or dark theme" title="Switch Light / Dark theme">🌙 Dark</button>
+  <div id="gate" role="main">
+    <div class="art">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-width="22" stroke-dasharray="300 200"/>
+        <circle cx="100" cy="100" r="45" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="120 160"/>
+      </svg>
+      <div class="logo">
+        <i></i>
+        <div>mFilterIt<small>Telecom BU · Lead &amp; Ops Tracker</small></div>
+      </div>
+      <div>
+        <h1>Every client, every task, one place.</h1>
+        <p>Client emails, Teams meetings, AOP &amp; Revenue, BD Pipeline, and Technical Delivery — unified in one live workspace for the Telecom BU team.</p>
+      </div>
+      <div class="stats">
+        <div><b><%= stats.clients || '0' %></b><span>clients</span></div>
+        <div><b><%= stats.openTasks || '0' %></b><span>open tasks</span></div>
+        <div><b><%= stats.team || '0' %></b><span>team members</span></div>
+      </div>
+    </div>
+
+    <div class="form">
+      <div class="box">
+        <h2>Telecom BU Sign In</h2>
+        <div class="mut">Restricted strictly to authorized mFilterIt Telecom BU members (<b>@mfilterit.com</b>). Server-enforced sessions &amp; RBAC.</div>
+
+        <div class="login-card">
+          <% if (appCredentialsReady) { %>
+            <div style="background:color-mix(in srgb,var(--grn) 12%,transparent);border:1px solid var(--grn);border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:12.5px;line-height:1.45">
+              <b style="color:var(--grn)">✓ Microsoft 365 Graph Live</b> — Outlook Mail, Calendar, Teams &amp; OneDrive Excel sync automatically via Entra App Credentials once you sign in below.
+            </div>
+          <% } %>
+          <form id="tbuLoginForm" autocomplete="on" class="login-form">
+            <label>
+              Telecom BU Email ID (@mfilterit.com)
+              <input id="gateEmailInp" name="email" type="email" autocomplete="username"
+                placeholder="saurabh.jasuja@mfilterit.com" required>
+            </label>
+
+            <label>
+              Telecom BU Access Passcode
+              <div class="pass-wrap">
+                <input id="gatePassInp" name="passcode" type="password" autocomplete="current-password"
+                  placeholder="Enter Telecom BU passcode" required>
+                <button type="button" id="gateTogglePass" class="pass-toggle">Show</button>
+              </div>
+            </label>
+
+            <button type="submit" id="gateSubmitBtn" class="btn-accent full-btn">Sign in to Telecom BU</button>
+          </form>
+
+          <div id="gateLoginErr" role="alert" class="login-err"><%= errorMessage || '' %></div>
+
+          <details class="m365-login-details">
+            <summary>Or verify live with Microsoft 365 (@mfilterit.com)</summary>
+            <div class="m365-login-body">
+              <small class="mut">
+                Sign into <a href="https://developer.microsoft.com/en-us/graph/graph-explorer" target="_blank" rel="noopener">Microsoft Graph Explorer ↗</a>
+                with your <b>@mfilterit.com</b> account and paste your Access Token:
+              </small>
+              <div class="inline-row">
+                <input id="gateM365Token" type="password" placeholder="Paste Microsoft Graph token">
+                <button type="button" id="gateM365VerifyBtn" class="btn-teams">Verify &amp; Sign in</button>
+              </div>
+            </div>
+          </details>
+
+          <div class="login-foot">
+            🔒 <b>Telecom BU Only</b> · Contact Telecom BU Admins <b>Saurabh Jasuja</b> or <b>Nilay Kumar</b> for access.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const loginThemeBtn = document.getElementById('loginThemeToggle');
+      function applyLoginTheme(theme) {
+        const t = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        localStorage.setItem('tbu_theme', t);
+        if (loginThemeBtn) {
+          loginThemeBtn.textContent = t === 'dark' ? '☀️ Light' : '🌙 Dark';
+        }
+      }
+      applyLoginTheme(localStorage.getItem('tbu_theme') === 'dark' ? 'dark' : 'light');
+      loginThemeBtn?.addEventListener('click', () => {
+        applyLoginTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      const form = document.getElementById('tbuLoginForm');
+      const passInp = document.getElementById('gatePassInp');
+      const toggleBtn = document.getElementById('gateTogglePass');
+      const errEl = document.getElementById('gateLoginErr');
+      const submitBtn = document.getElementById('gateSubmitBtn');
+
+      toggleBtn.addEventListener('click', () => {
+        const show = passInp.type === 'password';
+        passInp.type = show ? 'text' : 'password';
+        toggleBtn.textContent = show ? 'Hide' : 'Show';
+      });
+
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        errEl.style.color = 'var(--red)';
+        errEl.textContent = '';
+        submitBtn.disabled = true;
+        try {
+          const resp = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: document.getElementById('gateEmailInp').value,
+              passcode: passInp.value
+            })
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.ok) {
+            errEl.textContent = data.error || 'Sign-in failed.';
+            submitBtn.disabled = false;
+            return;
+          }
+          errEl.style.color = 'var(--grn)';
+          errEl.textContent = '✓ Verified ' + data.user.email + ' — opening Telecom BU dashboard…';
+          window.location.href = '/';
+        } catch (err) {
+          errEl.textContent = 'Connection error: ' + err.message;
+          submitBtn.disabled = false;
+        }
+      });
+
+      document.getElementById('gateM365VerifyBtn').addEventListener('click', async () => {
+        const btn = document.getElementById('gateM365VerifyBtn');
+        const tok = document.getElementById('gateM365Token').value;
+        errEl.style.color = 'var(--mut)';
+        errEl.textContent = 'Verifying @mfilterit.com identity with Microsoft Graph…';
+        btn.disabled = true;
+        try {
+          const resp = await fetch('/api/auth/login-m365', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: tok })
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.ok) {
+            errEl.style.color = 'var(--red)';
+            errEl.textContent = data.error || 'Microsoft 365 verification failed.';
+            btn.disabled = false;
+            return;
+          }
+          errEl.style.color = 'var(--grn)';
+          errEl.textContent = '✓ Verified ' + data.user.email + ' via Microsoft 365 — opening dashboard…';
+          window.location.href = '/';
+        } catch (err) {
+          errEl.style.color = 'var(--red)';
+          errEl.textContent = 'Verification error: ' + err.message;
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

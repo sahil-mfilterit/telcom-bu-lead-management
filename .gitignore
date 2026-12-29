@@ -1,0 +1,8 @@
+node_modules/
+.env
+data/telecom-bu-data.xlsx
+data/*.tmp
+data/~$*
+.DS_Store
+__MACOSX/
+npm-debug.log*

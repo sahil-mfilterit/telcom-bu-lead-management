@@ -1,0 +1,65 @@
+<header class="top">
+  <div class="top-title-wrap">
+    <h1 id="pageTitle">Overall summary</h1>
+    <div id="status" class="top-status"></div>
+  </div>
+
+  <div class="top-actions">
+    <button type="button" id="globalAddTaskBtn" class="btn-accent btn-sm">+ Task</button>
+    <button type="button" id="teamsScheduleTopBtn" class="ghost btn-sm" title="Schedule Microsoft Teams meeting">
+      <svg viewBox="0 0 24 24" class="ic-sm"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2.5v9L17 14M8 12h4M10 10v4"/></svg>
+      Teams
+    </button>
+    <button type="button" id="excelWorkbookBtn" class="ghost btn-sm" title="Manage OneDrive / local Excel workbook">Excel</button>
+    <button type="button" id="m365ConnectTopBtn" class="ghost btn-sm btn-m365">Link M365</button>
+    <% if (isAdmin) { %>
+      <button type="button" id="tbuAdminTopBtn" class="ghost btn-sm" title="Manage Telecom BU user access">Access</button>
+    <% } %>
+    <span class="top-sep" aria-hidden="true"></span>
+    <label class="auto" title="Auto-sync OneDrive Excel every 1 minute"><input type="checkbox" class="sw" id="autoSw" checked><span>Auto</span></label>
+    <button type="button" id="syncTop" class="btn-sm">Sync now</button>
+    <button type="button" id="themeToggleTop" class="ghost btn-sm btn-theme" aria-label="Toggle light or dark theme" title="Switch Light / Dark theme">🌙 Dark</button>
+  </div>
+</header>
+
+<div class="filter-strip" id="globalFilterChips">
+  <label class="f-item"><span>Client</span><select id="gClient" aria-label="Client"></select></label>
+  <label class="f-item">
+    <span>Range</span>
+    <select id="gRange" aria-label="Date range">
+      <option value="7">7d</option>
+      <option value="14">14d</option>
+      <option value="30">30d</option>
+    </select>
+  </label>
+  <label class="f-item"><span>Owner</span><select id="gOwner"></select></label>
+  <label class="f-item">
+    <span>Team</span>
+    <select id="gDept">
+      <option value="">All</option>
+      <option value="Operations">Operations</option>
+      <option value="Sales">Sales</option>
+      <option value="Engineering">Engineering</option>
+    </select>
+  </label>
+  <label class="f-item">
+    <span>Type</span>
+    <select id="gTrack">
+      <option value="">All</option>
+      <option value="Operations">Operations</option>
+      <option value="Commercial">Commercial</option>
+      <option value="Technical">Technical</option>
+    </select>
+  </label>
+  <label class="f-item">
+    <span>Status</span>
+    <select id="gStatus">
+      <option value="active">Not done</option>
+      <option value="">All</option>
+      <option value="Open">Open</option>
+      <option value="In progress">In progress</option>
+      <option value="Waiting on client">Waiting on client</option>
+      <option value="Done">Done</option>
+    </select>
+  </label>
+</div>

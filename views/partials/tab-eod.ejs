@@ -1,0 +1,105 @@
+<section class="view" id="v-eod">
+  <div id="execPulseStrip" style="margin-bottom:16px"></div>
+
+  <div class="kpis">
+    <div class="kc" style="--c:var(--org)">
+      <h3>Open tasks</h3>
+      <button class="r kpi-go" data-go="kOps" type="button">Operations<b id="kOps">0</b></button>
+      <button class="r kpi-go" data-go="kCom" type="button">Commercial<b id="kCom">0</b></button>
+      <button class="r kpi-go" data-go="kTech" type="button">Technical<b id="kTech" style="color:var(--teal)">0</b></button>
+    </div>
+    <div class="kc" style="--c:var(--red)">
+      <h3>Needs attention</h3>
+      <button class="r kpi-go" data-go="kOver" type="button">Overdue<b id="kOver">0</b></button>
+      <button class="r kpi-go" data-go="kDue" type="button">Due today<b id="kDue">0</b></button>
+    </div>
+    <div class="kc" style="--c:var(--grn)">
+      <h3>Done in range</h3>
+      <button class="r kpi-go" data-go="kDone" type="button">Tasks closed<b id="kDone">0</b></button>
+      <button class="r kpi-go" data-go="kNew" type="button">New tasks<b id="kNew">0</b></button>
+    </div>
+    <div class="kc" style="--c:var(--blu)">
+      <h3>Meetings today</h3>
+      <button class="r kpi-go" data-go="kMC" type="button">Client<b id="kMC">0</b></button>
+      <button class="r kpi-go" data-go="kMI" type="button">Internal<b id="kMI">0</b></button>
+    </div>
+    <div class="kc" style="--c:var(--pur)">
+      <h3>Clients</h3>
+      <button class="r kpi-go" data-go="kWait" type="button">Waiting on client<b id="kWait">0</b></button>
+      <button class="r kpi-go" data-go="kQuiet" type="button">Quiet 7+ days<b id="kQuiet">0</b></button>
+    </div>
+  </div>
+
+  <div class="cards2">
+    <div class="card">
+      <div class="ch">
+        <i><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></i>
+        <h2>Task trend</h2>
+        <span class="mut">Daily</span>
+      </div>
+      <div class="chart" id="chTasks"></div>
+      <div class="legend">
+        <span style="--c:var(--grn)">Operations</span>
+        <span style="--c:var(--pur)">Commercial</span>
+        <span style="--c:var(--teal)">Technical</span>
+        <span style="--c:var(--dred)">Closed</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch">
+        <i><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></i>
+        <h2>Meeting trend</h2>
+        <span class="mut">Daily</span>
+      </div>
+      <div class="chart" id="chMeet"></div>
+      <div class="legend">
+        <span style="--c:var(--blu)">Client</span>
+        <span style="--c:var(--org)">Internal</span>
+        <span style="--c:var(--dred)">Team members in meetings</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="ch">
+      <i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M7 14h4M7 17h7"/></svg></i>
+      <h2>Day-wise tasks</h2>
+      <span class="mut" id="dayRange"></span>
+    </div>
+    <div id="dayWise"></div>
+  </div>
+
+  <div id="eodTechBlock" style="margin-top:16px"></div>
+
+  <div class="sect"><h2>Distribution by owner</h2></div>
+  <div class="cards2">
+    <div class="card">
+      <div class="ch">
+        <i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M17 4a4 4 0 0 1 0 8M22 21c0-3-2-6-5-7"/></svg></i>
+        <h2>Pending by person</h2>
+        <button type="button" class="ghost" id="copyEod" style="min-height:38px">Copy summary</button>
+      </div>
+      <div class="phead"><span>Person</span><span>Open</span><span>Overdue</span><span>Today</span><span>Meets</span></div>
+      <div id="people"></div>
+      <span id="copyMsg" class="mut"></span>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="ch">
+          <i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 6"/></svg></i>
+          <h2>Open tasks by client</h2>
+        </div>
+        <div class="donut" id="donut"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="ch">
+          <i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></i>
+          <h2>Today's meetings</h2>
+        </div>
+        <div id="todayMeet"></div>
+      </div>
+    </div>
+  </div>
+</section>
